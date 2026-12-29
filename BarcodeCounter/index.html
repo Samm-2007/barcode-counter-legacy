@@ -1,0 +1,28 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>شمارش موجودی</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,system-ui;background:#0f172a;color:#e2e8f0}
+header{display:flex;gap:10px;align-items:center;padding:12px 16px;background:#1e293b;flex-wrap:wrap}
+h1{font-size:18px;margin:0 0 0 auto}
+button,select{font:inherit;padding:8px 14px;border-radius:8px;border:0;background:#334155;color:#fff;cursor:pointer}
+button.p{background:#16a34a}button.d{background:#b91c1c}
+#scan{width:100%;font-size:28px;padding:14px;border-radius:10px;border:3px solid #38bdf8;background:#020617;color:#fff;direction:ltr;text-align:left}
+.wrap{padding:16px}.st{margin:8px 0;font-size:14px;color:#94a3b8;min-height:20px}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:8px;border-bottom:1px solid #334155;text-align:right}
+td.b{direction:ltr;text-align:left;font-family:monospace;font-size:20px}
+input.q{width:140px;font-size:22px;padding:6px;border-radius:8px;border:2px solid #475569;background:#020617;color:#fff;text-align:center}
+tr.act{background:#1e3a8a}tr.act input.q{border-color:#facc15}
+.mic{display:inline-block;width:14px;height:14px;border-radius:50%;background:#475569;vertical-align:middle}.mic.on{background:#ef4444;box-shadow:0 0 10px #ef4444}
+label{font-size:14px}kbd{background:#334155;padding:1px 5px;border-radius:4px}
+</style></head><body>
+<header><h1>📦 شمارش موجودی بارکد</h1>
+<label>زبان صدا: <select id="lang"><option value="fa-IR">فارسی</option><option value="en-US">English</option></select></label>
+<label><input type="checkbox" id="autoMic"> میکروفون خودکار بعد از اسکن</label>
+<label><input type="checkbox" id="autoOk" checked> ثبت خودکار بعد از گفتن عدد</label>
+<button class="p" id="xls">⬇ خروجی اکسل</button><button class="d" id="clr">پاک کردن همه</button></header>
+<div class="wrap">
+<input id="scan" placeholder="بارکد را اسکن کنید..." autocomplete="off">
+<div class="st"><span class="mic" id="micDot"></span> <span id="status">آماده</span> — تعداد رکورد: <b id="cnt">0</b>
+&nbsp; | <kbd>Enter</kbd> ثبت عدد &nbsp; <kbd>Space</kbd> یا <kbd>F2</kbd> گفتن عدد با صدا &nbsp; <kbd>Esc</kbd> برگشت به اسکن</div>
+<table><thead><tr><th>#</th><th>بارکد</th><th>موجودی شمارش‌شده</th><th>زمان</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+</div>
+<script src="app.js"></script></body></html>
